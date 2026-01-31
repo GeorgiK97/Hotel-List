@@ -4,7 +4,6 @@ const resultsDiv = document.getElementById("resultsDiv");
 const wishlistBtn = document.getElementById("wishlistBtn");
 const favoritesBtn = document.getElementById("favoritesBtn")
 
-// Helpers to add hotel to lists in localStorage (used by per-item buttons)
 function addToList(key, hotel, btn) {
     const list = JSON.parse(localStorage.getItem(key) || '[]');
     const exists = list.some(h => h.name === hotel.name && h.city === hotel.city);
@@ -85,7 +84,6 @@ if (wishlistBtn) {
   });
 }
 
-// If this script is loaded on favoriteList.html, render the favorites
 function renderFavoritesPage() {
     const container = document.getElementById('favHotels');
     if (!container) return;
